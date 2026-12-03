@@ -334,6 +334,12 @@ td.tcell select{border:0;background:transparent;min-height:58px;text-align:cente
 .year-banner .btn{background:#fff;color:#222}
 .year-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .year-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.just-saved{background:var(--primary-soft,#eef3ff);border-radius:14px;padding:10px 14px;margin:2px 0 6px}
+.just-saved b{font-size:13px;color:var(--primary,#2f6bff)}
+.just-saved ul{list-style:none;margin:4px 0 0;padding:0;max-height:140px;overflow:auto}
+.just-saved li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0;border-top:1px solid rgba(0,0,0,.05);font-size:15px}
+.just-saved li:first-child{border-top:0}
+.just-saved .link{padding:0;white-space:nowrap}
 /* ---- 4단계 ---- */
 .tab-n{display:inline-block;min-width:22px;padding:0 6px;border-radius:999px;background:rgba(127,127,127,.18);font-size:13px;margin-left:4px}
 .cls-pick{display:flex;flex-wrap:wrap;gap:8px}
@@ -1830,7 +1836,16 @@ async function recordModal({classId='',studentIds=[],existing=null}={}){
     <div class="form-row"><label class="field"><span>날짜</span><input type="date" name="date" value="${existing?existing.date:todayStr()}"></label><span></span></div>
     <div class="field"><span class="lbl">태그</span><div class="toggles">${tags.map(t=>`<label class="tog"><input type="radio" name="tag" value="${esc(t)}" ${t===tag0?'checked':''}><span>${esc(t)}</span></label>`).join('')}</div></div>
     <label class="field"><span>내용</span><textarea name="text" maxlength="1000" placeholder="관찰한 내용을 사실 중심으로 적어 주세요.">${existing?esc(existing.text):''}</textarea></label>
+    ${existing?'':`<div class="just-saved" hidden><b>방금 저장</b><ul></ul></div>
+    <p class="hint" style="margin-top:4px">'저장하고 이어쓰기'를 누르면 학급·날짜·태그는 그대로 두고 다음 학생을 바로 쓸 수 있어요. (내용 칸에서 Ctrl+Enter)</p>`}
     <p class="err"></p>`;
+  const justSaved=[];   // 이 창에서 '이어쓰기'로 저장한 기록
+  const drawSaved=root=>{
+    const box=root.querySelector('.just-saved'); if(!box) return;
+    box.hidden=!justSaved.length;
+    box.querySelector('ul').innerHTML=justSaved.map((g,i)=>`<li><span>${esc(g.names)} · <span class="tag">${esc(g.tag)}</span>${g.text?` <span class="muted">${esc(g.text.length>24?g.text.slice(0,24)+'…':g.text)}</span>`:''}</span>
+      <button type="button" class="link small" data-undo="${i}">되돌리기</button></li>`).join('');
+  };
   const draw=root=>{
     const c=getClass(cid), studs=c.students.filter(s=>!s.left||sel.has(s.id)).sort((a,b)=>a.no-b.no);
     root.querySelector('.stu-pick').innerHTML=studs.length
@@ -1840,9 +1855,18 @@ async function recordModal({classId='',studentIds=[],existing=null}={}){
   };
   let out=null;
   const r=await openModal({title:existing?'누가기록 수정':'누가기록 쓰기',body,
-    buttons:existing?[{label:'삭제',value:'del',cls:'danger-outline'},{label:'취소'},{label:'저장',value:'ok',cls:'primary'}]:[{label:'취소'},{label:'저장',value:'ok',cls:'primary'}],
+    buttons:existing?[{label:'삭제',value:'del',cls:'danger-outline'},{label:'취소'},{label:'저장',value:'ok',cls:'primary'}]:[{label:'닫기'},{label:'저장하고 이어쓰기',value:'more'},{label:'저장',value:'ok',cls:'primary'}],
     onOpen:root=>{
       draw(root);
+      const box=root.querySelector('.just-saved');
+      if(box) box.addEventListener('click',e=>{
+        const b=e.target.closest('[data-undo]'); if(!b) return;
+        const g=justSaved[+b.dataset.undo]; if(!g) return;
+        const ids=new Set(g.ids); S.data.records=S.data.records.filter(x=>!ids.has(x.id));
+        justSaved.splice(+b.dataset.undo,1); touch(); renderMain(); drawSaved(root); toast('되돌렸습니다.');
+      });
+      const ta=root.querySelector('[name=text]');
+      if(!existing) ta.addEventListener('keydown',e=>{ if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); const mb=[...root.querySelectorAll('[data-mi]')].find(x=>x.textContent==='저장하고 이어쓰기'); if(mb) mb.click(); } });
       root.querySelector('.stu-pick').addEventListener('click',e=>{
         const b=e.target.closest('.pick'); if(!b) return;
         if(b.dataset.all){const act=getClass(cid).students.filter(s=>!s.left);const all=act.every(s=>sel.has(s.id));act.forEach(s=>all?sel.delete(s.id):sel.add(s.id));}
@@ -1852,12 +1876,23 @@ async function recordModal({classId='',studentIds=[],existing=null}={}){
       const cl=root.querySelector('[name=cls]'); if(cl) cl.addEventListener('change',()=>{cid=cl.value;sel.clear();draw(root);});
     },
     onAction:(val,root)=>{
-      if(val!=='ok') return true;
-      const err=root.querySelector('.err');
+      if(val!=='ok'&&val!=='more') return true;
+      const err=root.querySelector('.err'); err.textContent='';
       if(!sel.size){err.textContent='학생을 한 명 이상 골라 주세요.';return false;}
       const date=validDate(root.querySelector('[name=date]').value);
       if(!date){err.textContent='날짜를 확인해 주세요.';return false;}
       out={date,tag:(root.querySelector('[name=tag]:checked')||{value:tags[0]}).value,text:root.querySelector('[name=text]').value.trim().slice(0,1000)};
+      if(val==='more'){
+        // 저장하고 창은 그대로: 학급·날짜·태그는 두고, 학생과 내용만 비움
+        const now=Date.now(), c=getClass(cid), ids=[];
+        [...sel].forEach((sid,i)=>{const id=uid();ids.push(id);S.data.records.push({id,classId:cid,studentId:sid,...out,createdAt:now+i});});
+        const names=[...sel].map(sid=>(c.students.find(x=>x.id===sid)||{}).name||'').join(', ');
+        justSaved.push({ids,names,tag:out.tag,text:out.text});
+        touch(); renderMain();
+        sel.clear(); draw(root); root.querySelector('[name=text]').value=''; drawSaved(root);
+        const m=root.querySelector('.modal'); if(m) m.scrollTop=0;
+        return false;
+      }
       return true;
     }});
   if(r.value==='del'){
@@ -1865,9 +1900,10 @@ async function recordModal({classId='',studentIds=[],existing=null}={}){
     S.data.records=S.data.records.filter(x=>x!==existing); touch(); renderMain(); return;
   }
   if(r.value!=='ok'||!out) return;
+  if(r.value==='ok'&&!existing&&!sel.size) return;
   if(existing){ Object.assign(existing,{studentId:[...sel][0],...out}); }
   else{ const now=Date.now(); [...sel].forEach((sid,i)=>S.data.records.push({id:uid(),classId:cid,studentId:sid,...out,createdAt:now+i})); }
-  touch(); renderMain(); toast(existing?'기록을 고쳤습니다.':`${sel.size}명에게 기록을 남겼습니다.`);
+  touch(); renderMain(); toast(existing?'기록을 고쳤습니다.':justSaved.length?`이번에 모두 ${justSaved.reduce((n,g)=>n+g.ids.length,0)+sel.size}건을 기록했습니다.`:`${sel.size}명에게 기록을 남겼습니다.`);
 }
 function filteredRecords(){
   const f=S.recF, q=f.q.trim().toLowerCase();
