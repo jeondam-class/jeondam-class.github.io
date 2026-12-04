@@ -340,6 +340,22 @@ td.tcell select{border:0;background:transparent;min-height:58px;text-align:cente
 .just-saved li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0;border-top:1px solid rgba(0,0,0,.05);font-size:15px}
 .just-saved li:first-child{border-top:0}
 .just-saved .link{padding:0;white-space:nowrap}
+.pick-top{display:flex;justify-content:space-between;align-items:center;width:100%;gap:12px;flex-wrap:wrap}
+.pick-sum{margin:-10px 0 -6px;color:var(--muted);font-size:16px;align-self:flex-end}
+.pick-settings{width:100%;display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;background:#fff;border-radius:18px;padding:14px 20px;box-shadow:var(--shadow)}
+.pick-settings .dnum{width:100px;min-height:54px;font-size:20px;text-align:center}
+.pick-out.num .pname{display:inline-flex;align-items:baseline;gap:6px}
+.pk-num{font-size:clamp(96px,17vw,250px);line-height:1;font-weight:900;font-variant-numeric:tabular-nums}
+.pk-suf{font-size:clamp(32px,4vw,64px);color:var(--muted);font-weight:700}
+.pick-out.multi .pname{font-size:clamp(40px,6vw,96px)}
+.pick-out.multi .pk-num{font-size:clamp(64px,9vw,140px)}
+.pick-out .pname.land{animation:pop .35s ease-out}
+.pick-out.done{background:radial-gradient(circle at 50% 50%,rgba(255,214,102,.38),rgba(255,214,102,0) 62%),#fff}
+.pick-out.done .pname{color:var(--primary);animation:pop .45s ease-out}
+.pick-out .pname.rolling .pk-suf{color:#c3c9d4}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper .dbtn{min-width:58px;padding:0;font-size:24px}
+.stepper-n{min-width:70px;text-align:center;font-size:22px;font-weight:700}
 /* ---- 4단계 ---- */
 .tab-n{display:inline-block;min-width:22px;padding:0 6px;border-radius:999px;background:rgba(127,127,127,.18);font-size:13px;margin-left:4px}
 .cls-pick{display:flex;flex-wrap:wrap;gap:8px}
@@ -2354,17 +2370,23 @@ function displayToolHTML(c){
   }
   if(d.tool==='seats') return `<div class="d-row"><button class="dbtn" data-act="d-flip">${d.flip?'학생 시점으로':'교사 시점으로'}</button></div>${seatGridHTML(c,{flip:d.flip,big:true})}`;
   if(d.tool==='pick'){
-    const act=activeStudents(c);
-    if(!d.pick||d.pick.cid!==c.id) d.pick={cid:c.id,picked:[],exclude:true,count:1,current:[]};
-    const p=d.pick, remain=act.filter(s=>!p.exclude||!p.picked.includes(s.id));
-    const smap=new Map(c.students.map(s=>[s.id,s]));
-    return `<div class="pick-stage"><div class="pick-out" id="pick-out">${p.current.length?p.current.map(id=>`<span class="pname">${esc(smap.get(id)?.name||'')}</span>`).join(''):'<span class="ph">누가 발표할까요?</span>'}</div>
-      <div class="d-row"><button class="dbtn big primary" data-act="d-pick">뽑기</button>
-        <label class="dlabel">한 번에 <select data-change="d-pcount">${[1,2,3,4,5].map(n=>`<option ${n===p.count?'selected':''}>${n}</option>`).join('')}</select> 명</label>
-        <label class="dlabel"><input type="checkbox" data-change="d-pex" ${p.exclude?'checked':''}> 뽑힌 학생 다시 안 뽑기</label>
-        <button class="dbtn" data-act="d-preset">처음부터</button></div>
-      <p class="d-sub">남은 학생 ${remain.length}명 / 전체 ${act.length}명</p>
-      ${p.picked.length?`<div class="picked">${p.picked.map(id=>`<span class="pchip">${esc(smap.get(id)?.name||'')}</span>`).join('')}</div>`:''}</div>`;
+    const p=pickState(c), pool=pickPool(c), total=pickAll(c).length, unit=p.mode==='num'?'개':'명';
+    const lab=v=>p.mode==='num'?`<span class="pk-num">${v}</span><span class="pk-suf">번</span>`:esc(pickName(c,v));
+    const sum=`${p.mode==='num'?`번호 ${p.from}~${p.to}`:'이름'} · ${p.fx==='slot'?'두근두근':'빠르게'} · 소리 ${p.sound?'켬':'끔'}`;
+    return `<div class="pick-stage">
+      <div class="pick-top"><div class="seg big"><button type="button" class="${p.mode==='name'?'on':''}" data-act="d-pmode" data-v="name">이름</button><button type="button" class="${p.mode==='num'?'on':''}" data-act="d-pmode" data-v="num">번호</button></div>
+        <button class="dbtn" data-act="d-pset" aria-expanded="${p.open}">⚙ 설정 ${p.open?'▴':'▾'}</button></div>
+      ${p.open?`<div class="pick-settings">
+        ${p.mode==='num'?`<span class="dlabel">번호</span><input type="number" class="dnum" id="p-from" min="1" max="999" value="${p.from}" aria-label="시작 번호"><span class="dlabel">~</span><input type="number" class="dnum" id="p-to" min="1" max="999" value="${p.to}" aria-label="끝 번호"><button class="dbtn" data-act="d-prange">적용</button><span class="d-sep"></span>`:''}
+        <label class="dlabel"><input type="checkbox" data-change="d-pex" ${p.exclude?'checked':''}> 뽑힌 ${p.mode==='num'?'번호':'학생'} 다시 안 뽑기</label>
+        <span class="d-sep"></span><span class="dlabel">연출</span><div class="seg"><button type="button" class="${p.fx==='quick'?'on':''}" data-act="d-pfx" data-v="quick">빠르게</button><button type="button" class="${p.fx==='slot'?'on':''}" data-act="d-pfx" data-v="slot">두근두근</button></div>
+        <label class="dlabel"><input type="checkbox" data-change="d-psound" ${p.sound?'checked':''}> 소리</label></div>`
+        :`<p class="pick-sum">${sum}</p>`}
+      <div class="pick-out ${p.mode==='num'?'num':''} ${p.current.length>1?'multi':''}" id="pick-out">${p.current.length?p.current.map(v=>`<span class="pname">${lab(v)}</span>`).join(''):`<span class="ph">${p.mode==='num'?'몇 번이 나올까요?':'누가 발표할까요?'}</span>`}</div>
+      <div class="d-row"><div class="stepper"><button type="button" class="dbtn" data-act="d-pcnt" data-v="-1" aria-label="한 명 줄이기">−</button><span class="stepper-n">${p.count}${unit==='개'?'개':'명'}</span><button type="button" class="dbtn" data-act="d-pcnt" data-v="1" aria-label="한 명 늘리기">+</button></div>
+        <button class="dbtn big primary" data-act="d-pick">뽑기</button><button class="dbtn" data-act="d-preset">처음부터</button></div>
+      <p class="d-sub">남은 ${pool.length}${unit} / 전체 ${total}${unit}</p>
+      ${p.picked.length?`<div class="picked">${p.picked.map(v=>`<span class="pchip">${p.mode==='num'?v+'번':esc(pickName(c,v))}</span>`).join('')}</div>`:''}</div>`;
   }
   if(d.tool==='timer'){
     const t=d.timer;
@@ -2425,20 +2447,59 @@ function seatGroups(c){
   if(!keys.length) return toast('자리배치에 앉은 학생이 없습니다.');
   S.display.groups.result={cid:c.id,list:keys.map(k=>m.get(k))}; renderDisplayMain();
 }
+/* ---------- 발표자 뽑기 (이름 / 번호) ---------- */
+function pickState(c){
+  const d=S.display, prev=d.pick, n=activeStudents(c).length;
+  if(!prev||prev.cid!==c.id) d.pick={cid:c.id,mode:prev?prev.mode:'name',from:1,to:Math.max(n,1),picked:[],exclude:prev?prev.exclude:true,
+    count:1,current:[],fx:prev?prev.fx:'slot',sound:prev?prev.sound:true,open:false};
+  return d.pick;
+}
+function pickAll(c){const p=S.display.pick;return p.mode==='num'?range(p.to-p.from+1).map(i=>p.from+i-1):activeStudents(c).map(s=>s.id);}
+function pickPool(c){const p=S.display.pick;return pickAll(c).filter(v=>!p.exclude||!p.picked.includes(v));}
+function pickName(c,id){const s=c.students.find(x=>x.id===id);return s?s.name:'';}
+/** 효과음: 외부 파일 없이 브라우저에서 바로 만든 소리 */
+function pickSound(){
+  try{
+    const ac=new (window.AudioContext||window.webkitAudioContext)();
+    const tone=(f,dur,vol,type,at=0)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;o.connect(g);g.connect(ac.destination);
+      const t=ac.currentTime+at;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.start(t);o.stop(t+dur+0.03);};
+    return {tick:()=>tone(1500,0.035,0.05,'square'), land:()=>tone(660,0.14,0.16,'triangle'),
+      win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,0.28,0.18,'triangle',i*0.09)), close:()=>setTimeout(()=>{try{ac.close();}catch{}},1800)};
+  }catch{ return null; }
+}
 let picking=false;
 function doPick(c){
   if(picking) return;
-  const p=S.display.pick, act=activeStudents(c);
-  let pool=act.filter(s=>!p.exclude||!p.picked.includes(s.id));
+  const p=S.display.pick, pool=pickPool(c), all=pickAll(c);
   if(!pool.length) return toast('모두 뽑았습니다. "처음부터"를 누르세요.');
-  const n=Math.min(p.count,pool.length), chosen=shuffleArr(pool.slice()).slice(0,n).map(s=>s.id);
-  picking=true; const out=$('#pick-out'); let ticks=0;
-  const iv=setInterval(()=>{
-    if(!S.display||!out.isConnected){clearInterval(iv);picking=false;return;}
-    if(++ticks>18){clearInterval(iv);picking=false;
-      p.current=chosen; chosen.forEach(id=>{if(!p.picked.includes(id))p.picked.push(id);}); renderDisplayMain(); const o=$('#pick-out'); if(o)o.classList.add('pop'); return;}
-    out.innerHTML=shuffleArr(act.slice()).slice(0,n).map(s=>`<span class="pname rolling">${esc(s.name)}</span>`).join('');
-  },70);
+  const out=$('#pick-out'); if(!out) return;
+  const n=Math.min(p.count,pool.length), chosen=shuffleArr(pool.slice()).slice(0,n), slot=p.fx==='slot';
+  const show=v=>p.mode==='num'?`<span class="pk-num">${v}</span><span class="pk-suf">번</span>`:esc(pickName(c,v));
+  picking=true; out.classList.remove('pop','done'); out.classList.toggle('multi',n>1);
+  out.innerHTML=chosen.map((_,i)=>`<span class="pname rolling" data-slot="${i}"></span>`).join('');
+  const slots=[...out.querySelectorAll('[data-slot]')], snd=p.sound?pickSound():null;
+  // 바뀌는 간격: 빠르게=일정하게 짧게 / 두근두근=점점 느려지며 멈춤(약 3초). 여러 명이면 한 칸씩 차례로 멈춤
+  const steps=[]; if(slot){let d=45;while(d<380){steps.push(d);d*=1.11;}} else for(let i=0;i<14;i++) steps.push(60);
+  const base=steps.length-1, stopAt=chosen.map((_,i)=>base+(slot?2*i:0));
+  while(steps.length<=stopAt[stopAt.length-1]+1) steps.push(slot?380:60);
+  let k=0; const stopped=new Set();
+  const step=()=>{
+    if(!S.display||!out.isConnected){ picking=false; if(snd) snd.close(); return; }
+    slots.forEach((el,i)=>{
+      if(stopped.has(i)) return;
+      if(k>=stopAt[i]){ stopped.add(i); el.innerHTML=show(chosen[i]); el.classList.remove('rolling'); if(slot){ el.classList.add('land'); if(snd) snd.land(); } }
+      else el.innerHTML=show(all[rnd(all.length)]);
+    });
+    if(snd&&stopped.size<slots.length&&(slot||k%2===0)) snd.tick();
+    if(stopped.size===slots.length){
+      if(snd){ snd.win(); snd.close(); }
+      setTimeout(()=>{ p.current=chosen; chosen.forEach(v=>{if(!p.picked.includes(v))p.picked.push(v);}); picking=false;
+        renderDisplayMain(); const o=$('#pick-out'); if(o) o.classList.add(slot?'done':'pop'); }, slot?260:0);
+      return;
+    }
+    setTimeout(step,steps[k++]);
+  };
+  step();
 }
 function readTimerInput(){
   const m=parseInt(($('#t-min')||{}).value,10)||0, sc=parseInt(($('#t-sec')||{}).value,10)||0;
@@ -3022,7 +3083,16 @@ const ACTS = {
   'd-exit':()=>exitDisplay(),
   'd-flip':()=>{S.display.flip=!S.display.flip;renderDisplayMain();},
   'd-pick':()=>{const c=dispClass();if(c)doPick(c);},
-  'd-preset':()=>{const p=S.display.pick;if(p){p.picked=[];p.current=[];}renderDisplayMain();},
+  'd-preset':()=>{if(picking)return;const p=S.display.pick;if(p){p.picked=[];p.current=[];}renderDisplayMain();},
+  'd-pmode':t=>{if(picking)return;const p=S.display.pick;if(!p||p.mode===t.dataset.v)return;p.mode=t.dataset.v;p.picked=[];p.current=[];p.count=1;renderDisplayMain();},
+  'd-pset':()=>{const p=S.display.pick;if(!p)return;p.open=!p.open;renderDisplayMain();},
+  'd-pfx':t=>{const p=S.display.pick;if(!p)return;p.fx=t.dataset.v==='quick'?'quick':'slot';renderDisplayMain();},
+  'd-pcnt':t=>{if(picking)return;const p=S.display.pick;if(!p)return;p.count=Math.min(5,Math.max(1,p.count+(+t.dataset.v)));renderDisplayMain();},
+  'd-prange':()=>{if(picking)return;const p=S.display.pick;if(!p)return;
+    const f=parseInt(($('#p-from')||{}).value,10), e=parseInt(($('#p-to')||{}).value,10);
+    if(!(f>=1&&e>=1&&f<=999&&e<=999)) return toast('번호는 1~999 사이로 넣어 주세요.');
+    if(f>e) return toast('시작 번호가 끝 번호보다 클 수 없습니다.');
+    p.from=f;p.to=e;p.picked=[];p.current=[];renderDisplayMain();toast(`${f}번~${e}번에서 뽑습니다.`);},
   'd-tset':t=>{const tm=S.display.timer;Object.assign(tm,{total:+t.dataset.s,remain:+t.dataset.s,running:false,done:false});renderDisplayMain();},
   'd-tcustom':()=>{const v=readTimerInput();if(v==null)return;Object.assign(S.display.timer,{total:v,remain:v,running:false,done:false});renderDisplayMain();},
   'd-tadd':t=>{const tm=S.display.timer,v=Math.max(0,Math.min(99*60,tm.remain+(+t.dataset.s)));tm.remain=v;tm.total=Math.max(tm.total,v);tm.done=false;if(tm.running)tm.endAt=Date.now()+v*1000;timerPaint();},
@@ -3109,7 +3179,7 @@ const CHG = {
   'seat-rows':t=>{const c=getClass(S.seatClass);if(!c)return;const st=seatingOf(c),n=parseInt(t.value,10);if(!(n>=1&&n<=10)){t.value=st.rows;return;}resizeSeating(c,n,st.cols);},
   'seat-cols':t=>{const c=getClass(S.seatClass);if(!c)return;const st=seatingOf(c),n=parseInt(t.value,10);if(!(n>=1&&n<=12)){t.value=st.cols;return;}resizeSeating(c,st.rows,n);},
   'd-class':t=>{if(getClass(t.value)){S.display.classId=t.value;renderDisplay();}},
-  'd-pcount':t=>{S.display.pick.count=+t.value;},
+  'd-psound':t=>{S.display.pick.sound=t.checked;},
   'd-pex':t=>{S.display.pick.exclude=t.checked;renderDisplayMain();},
   'd-tsound':t=>{S.display.timer.sound=t.checked;},
   'd-gmix':t=>{S.display.groups.mix=t.checked;},
