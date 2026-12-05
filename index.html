@@ -356,6 +356,81 @@ td.tcell select{border:0;background:transparent;min-height:58px;text-align:cente
 .stepper{display:flex;align-items:center;gap:8px}
 .stepper .dbtn{min-width:58px;padding:0;font-size:24px}
 .stepper-n{min-width:70px;text-align:center;font-size:22px;font-weight:700}
+.welcome{min-height:100vh;display:flex;justify-content:center;padding:48px 20px;background:radial-gradient(circle at 85% 0%,#e3ecff 0 260px,transparent 261px),linear-gradient(180deg,#f5f8ff,#f3f6fb)}
+.welcome-in{width:100%;max-width:880px}
+.w-brand{display:flex;align-items:center;gap:10px;font-size:17px}
+.w-brand .logo{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#5b8cff,#2f6bff);color:#fff;font-weight:800}
+.w-title{font-size:clamp(28px,4.4vw,42px);line-height:1.25;margin:18px 0 10px;letter-spacing:-.04em}
+.w-lead{font-size:18px;color:var(--muted);margin-bottom:22px}
+.w-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.w-btn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:22px 24px;border-radius:22px;border:1px solid var(--line2,#d7deea);background:#fff;cursor:pointer;box-shadow:var(--shadow);color:var(--ink);min-height:96px}
+.w-btn b{font-size:21px}
+.w-btn span{color:var(--muted);font-size:15px}
+.w-btn.primary{background:linear-gradient(120deg,#2f6bff,#5b8cff);border-color:transparent;color:#fff;box-shadow:0 12px 28px rgba(47,107,255,.28)}
+.w-btn.primary span{color:rgba(255,255,255,.88)}
+.w-btn:hover{filter:brightness(1.03)}
+.w-guide{margin:14px 2px 28px;font-size:15px}
+.w-feats{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.w-feats li{background:#fff;border-radius:18px;padding:16px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px}
+.w-feats .ico{width:26px;height:26px;color:var(--primary)}
+.w-feats b{font-size:16px}
+.w-feats span{color:var(--muted);font-size:13px}
+.w-safe{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:14px}
+.w-safe .ico{width:20px;height:20px;flex:none;color:var(--ok,#12a150)}
+.pw-wrap,.field>.pw-wrap{display:flex;gap:6px;align-items:center;margin:0;font-size:inherit;font-weight:400;color:inherit}
+.pw-wrap input{flex:1}
+.pw-eye{flex:none;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line2,#d7deea);background:#fff;cursor:pointer;font-weight:600;color:var(--ink)}
+.pw-meter{display:flex;align-items:center;gap:10px;margin:-6px 0 14px;font-size:14px;color:var(--muted)}
+.pw-bars{display:inline-flex;gap:4px}
+.pw-bars i{width:34px;height:6px;border-radius:999px;background:#e6ebf3}
+.pw-meter[data-level="0"] .pw-bars i:nth-child(1),.pw-meter[data-level="1"] .pw-bars i:nth-child(1){background:#e5484d}
+.pw-meter[data-level="2"] .pw-bars i:nth-child(-n+2){background:#f5a524}
+.pw-meter[data-level="3"] .pw-bars i{background:#12a150}
+.pw-meter[data-level="0"] .pw-label,.pw-meter[data-level="1"] .pw-label{color:#c2353a;font-weight:600}
+.wz{min-height:100vh;display:flex;justify-content:center;padding:36px 20px 60px;background:var(--bg)}
+.wz-in{width:100%;max-width:900px}
+.wz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.wz-top .auth-brand{display:flex;align-items:center;gap:8px}
+.wz-top .logo{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#5b8cff,#2f6bff);color:#fff;font-weight:800;font-size:14px}
+.wz-steps{list-style:none;padding:0;margin:0 0 6px;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.wz-steps li{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--muted);text-align:center}
+.wz-steps li span{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#e6ebf3;font-weight:700;color:var(--muted)}
+.wz-steps li.on{color:var(--primary);font-weight:700}
+.wz-steps li.on span{background:var(--primary);color:#fff}
+.wz-steps li.done span{background:var(--primary-soft,#eaf1ff);color:var(--primary)}
+.wz-count{text-align:center;color:var(--muted);font-size:14px;margin:6px 0 14px}
+.wz-card{padding:28px}
+.wz-nav{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;margin-top:16px}
+.wz-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.wz-item{display:inline-flex;align-items:center;gap:2px;background:#f6f8fc;border-radius:999px;padding:2px 4px 2px 2px}
+.wz-add{display:grid;grid-template-columns:120px 110px 1fr auto;gap:10px;align-items:end}
+.wz-add .field{margin-bottom:0}
+.wz-tt .page-head h1{display:none}
+.wz-tt .page-head{justify-content:flex-end;margin-bottom:8px}
+.wz-tt .card{box-shadow:none;padding:0;margin-bottom:12px}
+.wz-done{text-align:center}
+.wz-check{width:64px;height:64px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;color:#fff;background:linear-gradient(135deg,#34c27a,#12a150)}
+.wz-done .note-box{text-align:left;margin:14px auto 0;max-width:560px}
+.note-box{background:var(--primary-soft,#eaf1ff);border-radius:16px;padding:14px 18px;margin:12px 0}
+.note-box>b{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.note-box>b .ico{width:18px;height:18px}
+.note-box.warn{background:#fff5e5}
+.note-box.ok{background:#e9f8ef}
+.note-box p{margin:2px 0 8px}
+.btn-row.center{justify-content:center}
+.bk-need{color:#c2353a;font-weight:700}
+.persist{font-size:15px;margin-top:6px}
+.undo-btn{color:inherit!important;padding:0}
+@media (max-width:760px){
+  .w-actions{grid-template-columns:1fr}
+  .w-feats{grid-template-columns:1fr 1fr}
+  .wz-steps li{font-size:0;gap:0}
+  .wz-steps li span{font-size:14px}
+  .wz-add{grid-template-columns:1fr 1fr}
+  .wz-add .wz-tb,.wz-add .btn{grid-column:1/-1}
+  .wz-nav{grid-template-columns:auto 1fr auto}
+  .wz-nav .btn.primary{grid-column:1/-1}
+}
 /* ---- 4단계 ---- */
 .tab-n{display:inline-block;min-width:22px;padding:0 6px;border-radius:999px;background:rgba(127,127,127,.18);font-size:13px;margin-left:4px}
 .cls-pick{display:flex;flex-wrap:wrap;gap:8px}
@@ -861,6 +936,7 @@ function normalize(raw){
       const data={}; YEAR_KEYS.forEach(k=>data[k]=n[k]); data.periods=n.settings.periods;
       return {year:int(a.year,2000,2100,d.year-1),archivedAt:+a.archivedAt||0,data};
     }).sort((x,y)=>y.year-x.year) : [];
+  d.onboard = (raw.onboard&&typeof raw.onboard==='object') ? {step:int(raw.onboard.step,2,6,2),done:!!raw.onboard.done} : {step:6,done:true};
   // 다음 단계에서 추가될 항목은 그대로 보존
   for(const k of Object.keys(raw)) if(!(k in d)) d[k]=raw[k];
   return d;
@@ -918,7 +994,7 @@ setInterval(()=>{
 async function lock(msg){
   if(!S.data) return;
   if(S.saveTimer) await saveNow();
-  S.realData=null; S.viewYear=null;
+  S.realData=null; S.viewYear=null; S.undo=[];
   S.data=null; S.key=null; S.salt=null; S.classId=null; S.recF={classId:'',studentId:'',tag:'',q:''}; S.display=null; S.seatSel=null; S.deskEdit=false;
   $('#modal-root').innerHTML='';
   liveSendPing();
@@ -1122,42 +1198,88 @@ function nextNo(c){return c.students.reduce((m,s)=>Math.max(m,s.no),0)+1;}
 /* =====================================================================
    화면: 처음 설정 / 잠금
    ===================================================================== */
+/* ---------- 브라우저·사용 방식 안내 ---------- */
+const UA=navigator.userAgent;
+const IS_CHROMIUM=/Chrome\//.test(UA);
+const BROWSER=/Edg\//.test(UA)?'엣지':/Chrome\//.test(UA)?'크롬':/Firefox\//.test(UA)?'파이어폭스':/Safari\//.test(UA)?'사파리':'이 브라우저';
+const RUN_MODE=location.protocol==='file:'?'file':'web';
+function whereHTML(){
+  return `이 자료는 <b>이 컴퓨터의 ${BROWSER}</b>에서 ${RUN_MODE==='file'?'<b>HTML 파일로 연</b> 앱':`<b>${esc(location.host)}</b> 주소로 연 앱`} 안에만 저장되어 있습니다.`;
+}
+function pwStrength(pw){
+  const reasons=[]; let sc=0;
+  if(pw.length>=8) sc++; else reasons.push('8자 이상이면 더 안전해요');
+  if(pw.length>=12) sc++;
+  const kinds=[/[a-z]/,/[A-Z]/,/[0-9]/,/[^A-Za-z0-9가-힣]/,/[가-힣]/].filter(x=>x.test(pw)).length;
+  if(kinds>=2) sc++; else reasons.push('숫자·글자·기호를 섞어 주세요');
+  if(/^(.)\1+$/.test(pw)||/(0123|1234|2345|3456|4567|5678|6789|abcd|qwer|asdf|password|teacher)/i.test(pw)){ sc=0; reasons.unshift('1234, 같은 글자 반복 같은 쉬운 패턴은 피해 주세요'); }
+  const level=pw.length<MIN_PW?0:Math.min(3,Math.max(1,sc));
+  return {level,label:['너무 짧음','약함','보통','강함'][level],reasons};
+}
+function pwFieldHTML(name,label,auto){
+  return `<label class="field"><span>${label}</span><span class="pw-wrap"><input type="password" name="${name}" autocomplete="${auto}"><button type="button" class="pw-eye" aria-label="비밀번호 보기" aria-pressed="false">보기</button></span></label>`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.pw-eye'); if(!b) return;
+  const inp=b.parentElement.querySelector('input'); if(!inp) return;
+  const show=inp.type==='password'; inp.type=show?'text':'password';
+  b.textContent=show?'숨기기':'보기'; b.setAttribute('aria-pressed',String(show)); b.setAttribute('aria-label',show?'비밀번호 숨기기':'비밀번호 보기');
+});
 function renderSetup(){
+  const feats=[['progress','진도','반별 차시·진도 비교'],['records','누가기록','여러 학생 한 번에'],['checks','과제 확인','학생이 직접 체크'],['seating','자리·수업 화면','전자칠판·듀얼 모니터'],['timetable','학년도 보관','지난 해 기록도 보기']];
+  $('#app').innerHTML=`<div class="welcome"><div class="welcome-in">
+    <div class="auth-brand w-brand"><span class="logo" aria-hidden="true">전</span> 전담 수업 노트</div>
+    <h1 class="w-title">교과전담 선생님을 위한<br>진도·기록·수업 화면 도구</h1>
+    <p class="w-lead">여러 반의 진도, 누가기록, 과제 확인, 자리배치, 전자칠판 수업 화면을 한곳에서 관리하세요.</p>
+    ${IS_CHROMIUM?'':`<div class="banner warn"><span>⚠ <b>크롬</b> 또는 <b>엣지</b>에서 여는 것을 권장합니다. 지금 브라우저(${BROWSER})에서는 자동 동기화 등 일부 기능이 동작하지 않을 수 있어요.</span></div>`}
+    <div class="w-actions">
+      <button class="w-btn primary" data-act="start-new"><b>새로 시작하기</b><span>처음 쓰는 경우 · 약 5분</span></button>
+      <button class="w-btn" data-act="setup-file"><b>기존 데이터 가져오기</b><span>백업·동기화 파일(.tdata)로 이어서 쓰기</span></button>
+    </div>
+    <p class="w-guide"><a class="link" href="${GUIDE_URL}" target="_blank" rel="noopener noreferrer">사용 설명서</a> · <a class="link" href="${GUIDE_URL}#quick" target="_blank" rel="noopener noreferrer">처음 5분 사용법</a></p>
+    <ul class="w-feats" aria-label="주요 기능">${feats.map(([k,t,d])=>`<li>${icon(k)}<b>${t}</b><span>${d}</span></li>`).join('')}</ul>
+    <div class="w-safe">${icon('settings')}<span>학생 정보는 <b>이 컴퓨터의 브라우저 안에만 암호화되어</b> 저장되고, 인터넷으로 전송되지 않습니다. 크롬·엣지 권장.</span></div>
+  </div></div>`;
+  const b=$('[data-act=start-new]'); if(b) b.focus();
+}
+function renderSetupPw(){
   $('#app').innerHTML=`<div class="center-wrap"><div class="auth card">
-    <div class="auth-brand">전담 수업 노트</div>
-    <h1>시작하기</h1>
-    <p class="notice">학생 정보는 <b>이 컴퓨터 안에만 암호화되어 저장</b>되며, 인터넷으로 전송되지 않습니다.</p>
-    <form id="setup-form" autocomplete="off" style="margin-top:18px">
-      <h2>새로 시작하기</h2>
-      <label class="field"><span>사용할 비밀번호 (${MIN_PW}자 이상)</span><input type="password" name="pw" autocomplete="new-password"></label>
-      <label class="field"><span>비밀번호 확인</span><input type="password" name="pw2" autocomplete="new-password"></label>
-      <div class="warnbox">비밀번호는 어디에도 저장되지 않습니다. <b>잊어버리면 누구도 데이터를 복구할 수 없습니다.</b><br>
+    <div class="auth-brand">전담 수업 노트 · 처음 설정</div>
+    <p class="wz-count" style="text-align:left;margin:4px 0 2px">1 / 6 단계</p>
+    <h1>비밀번호 정하기</h1>
+    <p class="muted">앱을 열 때마다 쓰는 비밀번호입니다. 학생 정보는 이 비밀번호로 암호화됩니다.</p>
+    <form id="setup-form" autocomplete="off" style="margin-top:14px">
+      ${pwFieldHTML('pw',`비밀번호 (${MIN_PW}자 이상)`,'new-password')}
+      <div class="pw-meter" id="pw-meter" aria-live="polite"><span class="pw-bars"><i></i><i></i><i></i></span><span class="pw-label">비밀번호를 입력하세요</span></div>
+      ${pwFieldHTML('pw2','비밀번호 확인','new-password')}
+      <div class="warnbox"><b>꼭 알아 두세요</b>
+        <ul class="plain" style="margin-top:4px"><li>비밀번호는 어디에도 저장되지 않아서, <b>잊어버리면 누구도 자료를 복구할 수 없습니다.</b> 따로 적어 두세요.</li>
+        <li>나중에 만드는 <b>백업 파일도 이 비밀번호로</b> 열립니다.</li></ul>
         <label class="check" style="margin-top:8px"><input type="checkbox" name="agree"> 이해했습니다</label></div>
       <p class="err" id="setup-err"></p>
-      <button class="btn primary big" type="submit">시작하기</button>
+      <div class="wz-nav" style="margin-top:6px"><button type="button" class="btn" data-act="setup-back">← 처음으로</button><span></span><button class="btn primary" type="submit">다음</button></div>
     </form>
-    <hr class="sep">
-    <h2>다른 PC에서 쓰던 데이터가 있나요?</h2>
-    <p class="muted">동기화 파일이나 백업 파일(.tdata)을 불러와서 이어서 쓸 수 있습니다.</p>
-    <button class="btn big" data-act="setup-file">파일에서 가져오기</button>
-    <p style="text-align:center;margin-top:16px"><a class="link small" href="${GUIDE_URL}" target="_blank" rel="noopener noreferrer">사용 설명서 보기</a></p>
   </div></div>`;
-  $('#setup-form [name=pw]').focus();
+  const f=$('#setup-form'); f.pw.focus();
+  f.pw.addEventListener('input',()=>{
+    const r=pwStrength(f.pw.value), m=$('#pw-meter');
+    m.dataset.level=f.pw.value?r.level:'';
+    m.querySelector('.pw-label').textContent=f.pw.value?`${r.label}${r.reasons.length?' · '+r.reasons[0]:''}`:'비밀번호를 입력하세요';
+  });
 }
 async function submitSetup(f){
   const pw=f.pw.value, pw2=f.pw2.value, err=$('#setup-err');
   if(pw.length<MIN_PW) return err.textContent=`비밀번호는 ${MIN_PW}자 이상으로 정해 주세요.`;
   if(pw!==pw2) return err.textContent='두 비밀번호가 서로 다릅니다.';
-  if(!f.agree.checked) return err.textContent='비밀번호 안내를 확인하고 체크해 주세요.';
+  if(!f.agree.checked) return err.textContent='안내를 읽고 "이해했습니다"에 체크해 주세요.';
   const btn=f.querySelector('button[type=submit]'); btn.disabled=true; err.textContent='';
   btn.textContent='암호화 키를 만드는 중…';
   try{
     S.salt=rand(16); S.iter=KDF_ITER; S.key=await derive(pw,S.salt,S.iter);
-    S.data=defaultData();
+    S.data=defaultData(); S.data.onboard={step:2,done:false};
     await saveNow();
     enterApp(false);
-    toast('준비되었습니다. 학급부터 추가해 보세요.');
-  }catch(e){ console.error(e); err.textContent='시작하지 못했습니다. 브라우저를 확인해 주세요.'; btn.disabled=false; btn.textContent='시작하기'; }
+  }catch(e){ console.error(e); err.textContent='시작하지 못했습니다. 브라우저를 확인해 주세요.'; btn.disabled=false; btn.textContent='다음'; }
 }
 async function setupFromFile(){
   const r=await chooseDataFile(); if(!r) return;
@@ -1184,7 +1306,7 @@ function renderLock(msg){
     <h1>잠겨 있습니다</h1>
     ${msg?`<p class="notice">${esc(msg)}</p>`:''}
     <form id="unlock-form" autocomplete="off" style="margin-top:14px">
-      <label class="field"><span>비밀번호</span><input type="password" name="pw" autocomplete="current-password"></label>
+      ${pwFieldHTML('pw','비밀번호','current-password')}
       <p class="err" id="unlock-err"></p>
       <button class="btn primary big" type="submit">열기</button>
     </form>
@@ -1208,8 +1330,17 @@ async function submitUnlock(f){
   }
   enterApp(true);
 }
+async function ensurePersist(){
+  try{
+    if(!(navigator.storage&&navigator.storage.persist)){ S.persisted=null; return; }
+    S.persisted=await navigator.storage.persisted();
+    if(!S.persisted) S.persisted=await navigator.storage.persist();
+  }catch{ S.persisted=null; }
+  if(S.data&&S.page==='settings') renderMain();
+}
 async function enterApp(fromGesture){
-  S.lastActivity=Date.now(); S.page='home'; S.classId=null;
+  S.lastActivity=Date.now(); S.page='home'; S.classId=null; S.undo=[];
+  ensurePersist();
   renderShell();
   liveFlush();
   if(Sync.handle){
@@ -1217,6 +1348,91 @@ async function enterApp(fromGesture){
     if(Sync.ok) await syncCheck();
     renderShell();
   }
+}
+/* ---------- 초기 설정 마법사 (2~6단계) ---------- */
+const WZ_STEPS=['비밀번호','학년도','학급','학생 명단','시간표','완료'];
+const wizardActive=()=>!IS_STUDENT&&!!S.data&&!S.realData&&!!S.data.onboard&&!S.data.onboard.done;
+function renderWizard(){
+  const st=S.data.onboard.step;
+  const steps=WZ_STEPS.map((n,i)=>{const k=i+1;return `<li class="${k<st?'done':k===st?'on':''}" ${k===st?'aria-current="step"':''}><span>${k<st?'✓':k}</span>${n}</li>`;}).join('');
+  const body={2:wzYear,3:wzClasses,4:wzStudents,5:wzTimetable,6:wzDone}[st]();
+  $('#app').innerHTML=`<div class="wz"><div class="wz-in">
+    <div class="wz-top"><div class="auth-brand"><span class="logo" aria-hidden="true">전</span> 전담 수업 노트 · 처음 설정</div>${st<6?'<button class="link small" data-act="wz-skip">설정 건너뛰고 시작</button>':''}</div>
+    <ol class="wz-steps" aria-label="설정 단계">${steps}</ol>
+    <p class="wz-count">${st} / ${WZ_STEPS.length} 단계 · ${WZ_STEPS[st-1]}</p>
+    <section class="card wz-card">${body}</section>
+    ${st<6?`<div class="wz-nav"><button class="btn" data-act="wz-prev" ${st<=2?'disabled':''}>이전</button><span></span><button class="btn" data-act="wz-later">나중에 하기</button><button class="btn primary" data-act="wz-next">다음</button></div>`:''}
+  </div></div>`;
+  const f=$('.wz-card input:not([type=hidden]),.wz-card textarea'); if(f&&st!==5) f.focus();
+}
+function wzYear(){
+  return `<h2>학년도를 확인해 주세요</h2><p class="muted">3월부터 다음 해 2월까지를 한 학년도로 봅니다. 학년이 바뀌면 '새 학년도 시작하기'로 넘어갑니다.</p>
+    <label class="field" style="max-width:220px"><span>학년도</span><input type="number" id="wz-year" min="2000" max="2100" value="${S.data.year}"></label><p class="err" id="wz-err"></p>`;
+}
+function wzClasses(){
+  const cs=sortedClasses(), lastG=cs.length?cs[cs.length-1].grade:5, nextR=1+cs.filter(c=>c.grade===lastG).reduce((m,c)=>Math.max(m,c.room),0);
+  return `<h2>맡은 반을 추가해 주세요</h2><p class="muted">여러 반을 차례로 추가하세요. 나중에 <b>학급 관리</b>에서도 추가·수정할 수 있어요.</p>
+    <div class="wz-list">${cs.length?cs.map(c=>`<span class="wz-item">${chip(c)}<button type="button" class="icon-btn" data-act="wz-delcls" data-id="${esc(c.id)}" aria-label="${esc(cname(c))}반 빼기">빼기</button></span>`).join(''):'<span class="muted">아직 추가한 반이 없습니다.</span>'}</div>
+    <div class="wz-add">
+      <label class="field"><span>학년</span><select id="wz-g">${[1,2,3,4,5,6].map(g=>`<option value="${g}" ${g===lastG?'selected':''}>${g}학년</option>`).join('')}</select></label>
+      <label class="field"><span>반</span><input type="number" id="wz-r" min="1" max="30" value="${nextR}"></label>
+      <label class="field wz-tb"><span>단원 목록 (진도용)</span><select id="wz-tb"><option value="">선택 안 함</option>${S.data.textbooks.map(t=>`<option value="${esc(t.id)}" ${t===S.data.textbooks[0]?'selected':''}>${esc(t.name)}</option>`).join('')}</select></label>
+      <button class="btn primary" data-act="wz-addcls">+ 추가</button></div>
+    <p class="err" id="wz-err"></p>
+    <p class="hint">다른 과목 단원 목록은 설정을 마친 뒤 <b>진도 → 교과·단원 설정</b>에서 만들 수 있어요.</p>`;
+}
+function wzStudents(){
+  const cs=sortedClasses();
+  if(!cs.length) return `<h2>학생 명단</h2><p class="muted">먼저 반을 추가하면 명단을 넣을 수 있어요. <b>이전</b>으로 돌아가 반을 추가하거나, <b>나중에 하기</b>를 누르세요.</p>`;
+  if(!getClass(S.wzCls)) S.wzCls=(cs.find(c=>!c.students.length)||cs[0]).id;
+  const c=getClass(S.wzCls), act=activeStudents(c);
+  return `<h2>학생 명단을 넣어 주세요</h2><p class="muted">엑셀에서 <b>번호·이름(·성별)</b> 칸을 복사해 붙여넣거나, 이름만 한 줄에 하나씩 써도 됩니다. 학생 정보는 번호·이름만 저장합니다.</p>
+    <div class="tabs">${cs.map(x=>`<button class="tabbtn ${x===c?'on':''}" style="--c:${x.color}" data-act="wz-cls" data-id="${esc(x.id)}">${esc(cname(x))} <span class="tab-n">${activeStudents(x).length}</span></button>`).join('')}</div>
+    <textarea class="tall" id="wz-roster" placeholder="예)&#10;1&#9;김철수&#9;남&#10;2&#9;이영희&#9;여&#10;또는 이름만 한 줄씩"></textarea>
+    <div class="btn-row" style="margin-top:10px"><button class="btn primary" data-act="wz-roster">${esc(cname(c))}반에 넣기</button></div>
+    <p class="err" id="wz-err"></p>
+    ${act.length?`<p class="hint">${esc(cname(c))}반: <b>${act.length}명</b> — ${act.slice(0,8).map(s=>esc(s.name)).join(', ')}${act.length>8?' 외':''}</p>`:''}`;
+}
+function wzTimetable(){
+  if(!S.data.classes.length) return `<h2>시간표</h2><p class="muted">반을 추가하면 시간표를 넣을 수 있어요. <b>나중에 하기</b>를 눌러도 됩니다.</p>`;
+  return `<h2>시간표를 넣어 주세요</h2><p class="muted">요일·교시 칸을 눌러 들어가는 반을 고르세요. 시간표를 넣으면 '오늘' 화면에 지금 수업이 자동으로 나옵니다.</p><div class="wz-tt">${pageTimetable()}</div>`;
+}
+function wzDone(){
+  const D=S.data, stu=D.classes.reduce((n,c)=>n+activeStudents(c).length,0), tt=Object.keys(D.timetable).length, bk=D.settings.lastBackupAt;
+  const todo=[!D.classes.length&&'학급 추가 (학급 관리)', D.classes.length&&D.classes.some(c=>!activeStudents(c).length)&&'학생 명단이 빈 반이 있어요 (학급 관리)', !tt&&'시간표 넣기 (시간표)'].filter(Boolean);
+  return `<div class="wz-done"><div class="wz-check" aria-hidden="true">✓</div><h2>준비가 끝났습니다</h2>
+    <p class="muted">${D.year}학년도 · 학급 ${D.classes.length}개 · 학생 ${stu}명 · 시간표 ${tt}칸</p>
+    ${todo.length?`<div class="note-box"><b>나중에 할 일</b><ul class="plain">${todo.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}
+    <div class="note-box ${bk?'ok':'warn'}"><b>${bk?'✓ 백업 파일을 만들었습니다':'지금 백업 파일을 하나 만들어 두세요'}</b>
+      <p>컴퓨터 고장이나 브라우저 정리에 대비하고, 다른 PC로 옮길 때도 씁니다. 백업 파일은 <b>지금 비밀번호로</b> 열립니다.</p>
+      <button class="btn" data-act="export">${bk?'한 번 더 백업하기':'지금 백업 파일 만들기'}</button></div>
+    <div class="btn-row center" style="margin-top:18px"><button class="btn primary big" data-act="wz-finish" style="width:auto;padding:0 36px">오늘 화면으로</button></div>
+    <p class="hint">처음 진도 기록: 오늘 화면의 <b>✓ 1차시 마침</b>을 누르면 됩니다. · <a class="link" href="${GUIDE_URL}#quick" target="_blank" rel="noopener noreferrer">처음 5분 사용법</a></p></div>`;
+}
+function wzGo(step){ S.data.onboard.step=Math.min(6,Math.max(2,step)); touch(); renderWizard(); window.scrollTo(0,0); }
+function wzAddClass(){
+  const err=$('#wz-err'), g=+$('#wz-g').value, r=parseInt($('#wz-r').value,10), tb=$('#wz-tb').value;
+  if(!(r>=1&&r<=30)) return err.textContent='반은 1~30 사이 숫자로 넣어 주세요.';
+  if(S.data.classes.some(x=>x.grade===g&&x.room===r)) return err.textContent=`${g}-${r}반은 이미 있습니다.`;
+  S.data.classes.push({id:uid(),grade:g,room:r,color:COLORS[S.data.classes.length%COLORS.length],textbookId:tb,students:[],memo:'',goal:'',avoid:[],seatHistory:[],praise:{},teams:{n:4,pts:[0,0,0,0]}});
+  touch(); renderWizard(); const n=$('#wz-r'); if(n) n.focus();
+}
+function wzRoster(){
+  const c=getClass(S.wzCls), ta=$('#wz-roster'), err=$('#wz-err'); if(!c||!ta) return;
+  const plan=planRoster(c,parseRoster(ta.value),'append').filter(p=>!p.dup);
+  if(!plan.length) return err.textContent='넣을 학생이 없습니다. 명단을 붙여넣어 주세요.';
+  plan.forEach(p=>c.students.push({id:uid(),no:p.no,name:p.name,g:p.g||'',left:false}));
+  touch(); const next=sortedClasses().find(x=>!activeStudents(x).length); if(next) S.wzCls=next.id;
+  renderWizard(); toast(`${cname(c)}반에 ${plan.length}명을 넣었습니다.`);
+}
+function wzNext(skip){
+  const st=S.data.onboard.step;
+  if(st===2&&!skip){ const y=parseInt($('#wz-year').value,10); if(!(y>=2000&&y<=2100)) return $('#wz-err').textContent='학년도를 확인해 주세요.'; S.data.year=y; }
+  wzGo(st+1);
+}
+function wzFinish(){
+  S.data.onboard={step:6,done:true}; S.page='home'; S.classId=null; touch(); renderShell(); window.scrollTo(0,0);
+  toast(S.data.classes.length?'설정을 마쳤습니다. 오늘 수업을 시작해 보세요!':'설정을 마쳤습니다. 학급 관리에서 반을 추가해 주세요.');
 }
 async function forgotPassword(){
   const r=await openModal({title:'비밀번호를 잊으셨나요?',
@@ -1261,13 +1477,14 @@ function renderShell(){
   if(IS_STUDENT){ if(S.data&&S.display) renderDisplay(); return; }
   if(!S.data) return;
   applyTheme(S.data.settings.theme);
+  if(wizardActive()) return renderWizard();
   if(S.display) return renderDisplay();
   $('#app').innerHTML=`<div class="layout">
     <aside class="side">
       <div class="brand"><span class="logo" aria-hidden="true">전</span><span>전담 수업 노트<small>교과전담 선생님용</small></span></div>
       ${yearPickerHTML()}
       <nav>${PAGES.filter(([k])=>!(S.realData&&k==='settings')).map(([k,l])=>`<button class="nav-btn ${S.page===k||(k==='progress'&&S.page==='textbooks')?'on':''}" data-act="nav" data-page="${k}">${icon(k)}<span>${l}</span></button>`).join('')}${S.realData?'':`<button class="nav-btn disp-btn" data-act="display-open">${icon('display')}<span>수업 화면 모드</span></button>`}</nav>
-      <div class="side-foot"><div class="st" id="save-state"></div><div class="st" id="sync-state"></div><div class="st" id="live-state"></div>
+      <div class="side-foot"><div class="st" id="save-state"></div><div class="st" id="backup-state"></div><div class="st" id="sync-state"></div><div class="st" id="live-state"></div><div class="st" id="undo-state"></div>
         <a class="link small" href="${GUIDE_URL}" target="_blank" rel="noopener noreferrer" style="color:inherit;padding:0">사용 설명서</a>
         <button class="btn lock-btn" data-act="lock">잠그기</button></div>
     </aside>
@@ -1276,6 +1493,7 @@ function renderShell(){
 }
 function renderMain(){
   if(S.data&&S.display) return renderDisplayMain();
+  if(wizardActive()) return renderWizard();
   const m=$('#main'); if(!m||!S.data) return;
   if(S.realData&&S.page==='settings') S.page='home';
   const f={home:pageHome,progress:pageProgress,records:pageRecords,textbooks:pageTextbooks,checks:pageChecks,assess:pageAssess,seating:pageSeating,classes:pageClasses,timetable:pageTimetable,settings:pageSettings}[S.page]||pageHome;
@@ -1290,7 +1508,16 @@ function renderStatus(){
     : Sync.conflict ? '<span class="dot bad"></span>동기화 충돌'
     : !Sync.ok ? '<span class="dot warn"></span>동기화 연결 필요'
     : '<span class="dot ok"></span>동기화 켜짐';
+  const bk=$('#backup-state'); if(bk) bk.innerHTML=backupStatusHTML();
+  const ud=$('#undo-state'); if(ud) ud.innerHTML=S.undo&&S.undo.length&&!S.realData?`<button class="link small undo-btn" data-act="undo-last" title="${esc(S.undo[S.undo.length-1].label)}">↶ 되돌리기 <span class="muted">(${S.undo.length})</span></button>`:'';
   const l=$('#live-state'); if(l) l.innerHTML=Live.open()?'<span class="dot ok"></span>학생 창 연결됨 <button class="link small" data-act="live-close" style="color:inherit">닫기</button>':'';
+}
+function backupStatusHTML(){
+  if(S.realData||!S.data.classes.length) return '';
+  const st=S.data.settings, last=st.lastBackupAt, btn='<button class="link small" data-act="export">지금 백업</button>';
+  if(!last) return `<span class="bk-need">⚠ 백업 필요</span> ${btn}`;
+  const n=daysAgo(last), stale=st.backupReminderDays>0&&n>=st.backupReminderDays;
+  return `<span class="${stale?'bk-need':''}">${stale?'⚠':'✓'} 백업 ${n?n+'일 전':'오늘'}</span> ${btn}`;
 }
 function bannersHTML(){
   let h='';
@@ -1337,13 +1564,14 @@ function pageHome(){
     const c=focus.c, done=loggedToday(c);
     h+=`<div class="card focus" style="--c:${c.color}">
       <div class="focus-head"><span class="badge ${focus.cur?'':'soft'}">${focus.cur?'지금 수업':'다음 수업'}</span><span class="muted">${focus.i+1}교시 · ${focus.p.s}~${focus.p.e}</span>${done?'<span class="ok-badge">✓ 오늘 진도 기록함</span>':''}</div>
-      <div class="focus-main"><span class="chip big" style="--c:${c.color}">${esc(cname(c))}</span><div class="focus-prog">${progLine(c)}</div></div>
+      <div class="focus-main"><button class="chip-btn" data-act="class-open" data-id="${esc(c.id)}" aria-label="${esc(cname(c))}반 학급 보기"><span class="chip big" style="--c:${c.color}">${esc(cname(c))}</span></button><div class="focus-prog">${progLine(c)}</div></div>
       ${c.memo?`<div class="memo-box"><div class="memo-head"><b>다음 시간 메모</b><button class="link small" data-act="memo-clear" data-id="${esc(c.id)}">처리함</button></div><div class="pre">${esc(c.memo)}</div></div>`:''}
       ${openChecks(c).length?`<div class="chk-line"><span class="lbl-sm">확인할 것</span>${openChecks(c).slice(0,3).map(x=>{const m=chkMissing(x,c).length;return `<button class="chk-pill" data-act="goto-check" data-cid="${esc(c.id)}" data-id="${esc(x.id)}"><span class="tag">${esc(x.kind)}</span>${esc(x.title)} <span class="${m?'behind':'ok-badge'}">${m?`${m}명 남음`:'완료'}</span></button>`;}).join('')}</div>`:''}
       <div class="btn-row">${quickBtn(c,done)}<button class="btn" data-act="lesson-add" data-id="${esc(c.id)}">${done||!quickBtn(c,done)?'진도 기록':'자세히 기록'}</button>
-        <button class="btn" data-act="rec-add" data-id="${esc(c.id)}">누가기록 쓰기</button>
-        <button class="btn" data-act="display-open" data-id="${esc(c.id)}">수업 화면 띄우기</button>
-        <button class="btn" data-act="class-open" data-id="${esc(c.id)}">학급 보기</button></div></div>`;
+        <button class="btn" data-act="rec-add" data-id="${esc(c.id)}">누가기록</button>
+        <button class="btn" data-act="goto-checks" data-id="${esc(c.id)}">과제 확인${(()=>{const m=openChecks(c).reduce((n,x)=>n+chkMissing(x,c).length,0);return openChecks(c).length?` · ${m?m+'명 남음':'✓ 완료'}`:'';})()}</button>
+        <button class="btn" data-act="memo-edit" data-id="${esc(c.id)}">${c.memo?'메모 고치기':'메모 쓰기'}</button>
+        <button class="btn" data-act="display-open" data-id="${esc(c.id)}">수업 화면</button></div></div>`;
   }
   if(wd===0||wd===6){
     h+=`<div class="card empty">주말입니다. 오늘은 수업이 없어요.</div>`;
@@ -1573,9 +1801,15 @@ function pageSettings(){
   const opt=(list,cur)=>list.map(([v,l])=>`<option value="${v}" ${v===cur?'selected':''}>${l}</option>`).join('');
   return `<div class="page-head"><h1>저장·보안 설정</h1></div>${bannersHTML()}
   ${yearSectionHTML()}
-  <section class="card"><h2>저장 상태</h2>
-    <p>입력한 내용은 <b>이 컴퓨터의 브라우저 안에 자동으로, 암호화되어 저장</b>됩니다. 따로 저장 버튼을 누를 필요가 없습니다.</p>
-    <p class="muted">마지막 수정: ${fmtDT(S.data.updatedAt)}</p></section>
+  <section class="card"><h2>저장 상태와 저장 위치</h2>
+    <p>입력한 내용은 <b>자동으로, 암호화되어 저장</b>됩니다. 따로 저장 버튼을 누를 필요가 없습니다. <span class="muted">(마지막 수정: ${fmtDT(S.data.updatedAt)})</span></p>
+    <div class="note-box"><b>${icon('settings')} 지금 자료가 있는 곳</b><p>${whereHTML()}</p>
+      <ul class="plain"><li>다른 브라우저(예: ${BROWSER==='엣지'?'크롬':'엣지'}), 다른 크롬 프로필, 시크릿 창, 다른 PC에서는 <b>자동으로 보이지 않습니다.</b></li>
+      <li>${RUN_MODE==='file'?'인터넷 주소로 연 앱과도 자료가 따로입니다.':'HTML 파일로 연 앱과도 자료가 따로입니다.'}</li>
+      <li>옮기려면 <b>백업 파일</b>을 쓰거나, 아래 <b>자동 동기화</b>를 켜 주세요.</li></ul></div>
+    <p class="persist">${S.persisted===true?'✓ <b>영구 보관 켜짐</b> — 브라우저가 저장 공간을 정리할 때도 이 자료를 지우지 않습니다.'
+      :S.persisted===false?'⚠ <b>영구 보관이 허용되지 않았습니다.</b> 저장 공간이 부족하면 브라우저가 자료를 지울 수 있으니 백업 파일을 자주 만들어 주세요. (주소를 즐겨찾기에 추가하면 허용되는 경우가 많습니다)'
+      :'이 브라우저는 영구 보관 요청을 지원하지 않습니다. 백업 파일을 자주 만들어 주세요.'}</p></section>
   <section class="card"><h2>다른 PC에서도 쓰기 (자동 동기화)</h2>${syncSectionHTML()}</section>
   <section class="card"><h2>백업 파일</h2>
     <p>USB 등에 보관할 수 있는 <b>암호화된 백업 파일(.tdata)</b>을 만듭니다. 백업 파일은 <b>만들 때의 비밀번호</b>로 잠깁니다.</p>
@@ -1736,6 +1970,19 @@ function quickBtn(c,doneToday){
   const pr=progressOf(c); if(!pr||!pr.next) return '';
   return `<button class="btn primary" data-act="lesson-quick" data-id="${esc(c.id)}">✓ ${esc(pr.next.u.label||'단원')} ${pr.next.p}차시 마침</button>`;
 }
+/** 최근 작업 되돌리기: 최근 10개까지, 잠그면 비움 */
+function pushUndo(label,fn,opt={}){
+  S.undo=S.undo||[]; const item={label,fn};
+  S.undo.push(item); if(S.undo.length>10) S.undo.shift();
+  if(!opt.silent) toastAction(label,'되돌리기',()=>runUndo(item));
+  renderStatus(); return item;
+}
+function runUndo(item){
+  const i=(S.undo||[]).indexOf(item); if(i<0) return toast('이미 되돌린 작업입니다.');
+  S.undo.splice(i,1);
+  try{ item.fn(); }catch(e){ console.error(e); return toast('되돌릴 수 없습니다.'); }
+  touch(); renderMain(); renderStatus(); toast('되돌렸습니다: '+item.label);
+}
 function toastAction(msg,label,fn){
   const box=$('#toast'); while(box.children.length>=2) box.firstChild.remove();
   const el=document.createElement('div'); el.className='toast has-act';
@@ -1797,12 +2044,18 @@ async function lessonModal(c,preset={},existing=null){
     }});
   if(r.value==='del'){
     if(!await confirmModal('진도 기록 삭제',`<p>${fmtD(existing.date)} ${esc(logPos(tb,existing))} 기록을 삭제할까요?</p>`,'삭제',true)) return;
-    S.data.lessons=S.data.lessons.filter(l=>l!==existing); touch(); renderMain(); return;
+    S.data.lessons=S.data.lessons.filter(l=>l!==existing); touch(); renderMain();
+    pushUndo(`${cname(c)}반 진도 기록 삭제`,()=>{S.data.lessons.push(existing);}); return;
   }
   if(r.value!=='ok'||!out) return;
-  if(existing){ Object.assign(existing,{date:out.date,unitId:out.unitId,period:out.period,text:out.text}); }
+  const memoBefore=c.memo;
+  if(existing){ const before={date:existing.date,unitId:existing.unitId,period:existing.period,text:existing.text};
+    Object.assign(existing,{date:out.date,unitId:out.unitId,period:out.period,text:out.text});
+    pushUndo(`${cname(c)}반 진도 기록 수정`,()=>{Object.assign(existing,before);},{silent:true}); }
   else{
-    S.data.lessons.push({id:uid(),classId:c.id,date:out.date,unitId:out.unitId,period:out.period,skills:[],text:out.text,createdAt:Date.now()});
+    const nl={id:uid(),classId:c.id,date:out.date,unitId:out.unitId,period:out.period,skills:[],text:out.text,createdAt:Date.now()};
+    S.data.lessons.push(nl);
+    pushUndo(`${cname(c)}반 ${logPos(tb,nl)} 기록`,()=>{S.data.lessons=S.data.lessons.filter(x=>x!==nl);c.memo=memoBefore;},{silent:true});
     if(out.clearMemo) c.memo='';
     if(out.next) c.memo=(c.memo?c.memo+'\n':'')+out.next;
     c.memo=c.memo.slice(0,500);
@@ -1879,6 +2132,7 @@ async function recordModal({classId='',studentIds=[],existing=null}={}){
         const b=e.target.closest('[data-undo]'); if(!b) return;
         const g=justSaved[+b.dataset.undo]; if(!g) return;
         const ids=new Set(g.ids); S.data.records=S.data.records.filter(x=>!ids.has(x.id));
+        if(g.undo&&S.undo){const k=S.undo.indexOf(g.undo);if(k>=0)S.undo.splice(k,1);}
         justSaved.splice(+b.dataset.undo,1); touch(); renderMain(); drawSaved(root); toast('되돌렸습니다.');
       });
       const ta=root.querySelector('[name=text]');
@@ -1903,7 +2157,8 @@ async function recordModal({classId='',studentIds=[],existing=null}={}){
         const now=Date.now(), c=getClass(cid), ids=[];
         [...sel].forEach((sid,i)=>{const id=uid();ids.push(id);S.data.records.push({id,classId:cid,studentId:sid,...out,createdAt:now+i});});
         const names=[...sel].map(sid=>(c.students.find(x=>x.id===sid)||{}).name||'').join(', ');
-        justSaved.push({ids,names,tag:out.tag,text:out.text});
+        const ids2=new Set(ids), u=pushUndo(`누가기록 ${names}`,()=>{S.data.records=S.data.records.filter(x=>!ids2.has(x.id));},{silent:true});
+        justSaved.push({ids,names,tag:out.tag,text:out.text,undo:u});
         touch(); renderMain();
         sel.clear(); draw(root); root.querySelector('[name=text]').value=''; drawSaved(root);
         const m=root.querySelector('.modal'); if(m) m.scrollTop=0;
@@ -1913,12 +2168,15 @@ async function recordModal({classId='',studentIds=[],existing=null}={}){
     }});
   if(r.value==='del'){
     if(!await confirmModal('누가기록 삭제','<p>이 기록을 삭제할까요?</p>','삭제',true)) return;
-    S.data.records=S.data.records.filter(x=>x!==existing); touch(); renderMain(); return;
+    S.data.records=S.data.records.filter(x=>x!==existing); touch(); renderMain();
+    pushUndo('누가기록 삭제',()=>{S.data.records.push(existing);}); return;
   }
   if(r.value!=='ok'||!out) return;
   if(r.value==='ok'&&!existing&&!sel.size) return;
-  if(existing){ Object.assign(existing,{studentId:[...sel][0],...out}); }
-  else{ const now=Date.now(); [...sel].forEach((sid,i)=>S.data.records.push({id:uid(),classId:cid,studentId:sid,...out,createdAt:now+i})); }
+  if(existing){ const before={studentId:existing.studentId,date:existing.date,tag:existing.tag,text:existing.text};
+    Object.assign(existing,{studentId:[...sel][0],...out}); pushUndo('누가기록 수정',()=>{Object.assign(existing,before);},{silent:true}); }
+  else{ const now=Date.now(), ids=new Set(); [...sel].forEach((sid,i)=>{const id=uid();ids.add(id);S.data.records.push({id,classId:cid,studentId:sid,...out,createdAt:now+i});});
+    pushUndo(`누가기록 ${sel.size}건`,()=>{S.data.records=S.data.records.filter(x=>!ids.has(x.id));},{silent:true}); }
   touch(); renderMain(); toast(existing?'기록을 고쳤습니다.':justSaved.length?`이번에 모두 ${justSaved.reduce((n,g)=>n+g.ids.length,0)+sel.size}건을 기록했습니다.`:`${sel.size}명에게 기록을 남겼습니다.`);
 }
 function filteredRecords(){
@@ -2929,9 +3187,10 @@ async function newYearModal(){
         <label class="check"><input type="checkbox" checked disabled> 교과·단원 목록, 교시 시간, 누가기록 태그, 설정 (항상)</label><br>
         <label class="check"><input type="checkbox" name="cls"> 반 구성 (학년·반·색·단원 목록 지정) — 학생 명단은 비워 둡니다</label></div>
       <p class="muted">가져가지 않는 것: 학생 명단, 진도, 누가기록, 과제·준비물, 수행평가, 자리배치, 칭찬 점수, 시간표 → 모두 ${D.year}학년도 보관함에 남습니다.</p>
-      <p class="muted">혹시 모르니 시작하기 전에 <b>백업 파일 내보내기</b>를 한 번 해 두기를 권합니다.</p>
+      <div class="note-box warn"><b>시작하기 전에 백업을 권장합니다</b><p>마지막 백업: ${D.settings.lastBackupAt?fmtDT(D.settings.lastBackupAt):'없음'}</p><button type="button" class="btn sm" data-nyb="1">지금 백업 파일 만들기</button></div>
       <label class="field" style="margin-top:12px"><span>확인을 위해 <b>새학년</b> 이라고 입력하세요</span><input type="text" name="w" autocomplete="off"></label><p class="err"></p>`,
     buttons:[{label:'취소'},{label:'시작하기',value:'ok',cls:'primary'}],
+    onOpen:root=>{const b=root.querySelector('[data-nyb]');if(b)b.addEventListener('click',async()=>{await exportBackup();b.textContent='✓ 백업함 · 한 번 더';});},
     onAction:(v,root)=>{const q=n=>root.querySelector(`[name=${n}]`), err=root.querySelector('.err'), y=parseInt(q('y').value,10);
       if(q('w').value.trim()!=='새학년'){err.textContent='"새학년"이라고 입력해 주세요.';return false;}
       if(!(y>=2000&&y<=2100)||y===D.year){err.textContent='새 학년도를 확인해 주세요. (지금 학년도와 달라야 합니다)';return false;}
@@ -3015,16 +3274,34 @@ const ACTS = {
   'lesson-quick':t=>{const c=getClass(t.dataset.id),pr=c&&progressOf(c);if(!pr||!pr.next)return;
     const l={id:uid(),classId:c.id,date:todayStr(),unitId:pr.next.u.id,period:pr.next.p,skills:[],text:'',createdAt:Date.now()};
     S.data.lessons.push(l);touch();renderMain();
-    toastAction(`${cname(c)}반 ${posText(pr.next)} 기록했습니다.`,'되돌리기',()=>{S.data.lessons=S.data.lessons.filter(x=>x!==l);touch();renderMain();toast('되돌렸습니다.');});},
-  'memo-clear':t=>{const c=getClass(t.dataset.id);if(!c)return;c.memo='';touch();renderMain();},
+    pushUndo(`${cname(c)}반 ${posText(pr.next)} 기록`,()=>{S.data.lessons=S.data.lessons.filter(x=>x!==l);});},
+  'memo-clear':t=>{const c=getClass(t.dataset.id);if(!c)return;const before=c.memo;c.memo='';touch();renderMain();pushUndo(`${cname(c)}반 메모 처리`,()=>{c.memo=before;});},
+  'memo-edit':async t=>{const c=getClass(t.dataset.id);if(!c)return;let v=null;
+    const r=await openModal({title:`${cname(c)}반 다음 시간 메모`,body:`<textarea name="m" maxlength="500" placeholder="예) 활동지 배부, 준비물 안내">${esc(c.memo||'')}</textarea>`,
+      buttons:[{label:'취소'},{label:'저장',value:'ok',cls:'primary'}],onAction:(x,root)=>{v=root.querySelector('[name=m]').value.slice(0,500);return true;}});
+    if(r.value!=='ok')return;const before=c.memo;c.memo=v.trim();touch();renderMain();pushUndo(`${cname(c)}반 메모`,()=>{c.memo=before;},{silent:true});toast('메모를 저장했습니다.');},
+  'goto-checks':t=>{const c=getClass(t.dataset.id);if(!c)return;const o=openChecks(c);S.page='checks';S.chkClass=c.id;S.chkId=o.length===1?o[0].id:null;S.classId=null;renderShell();window.scrollTo(0,0);},
+  'undo-last':()=>{const u=S.undo&&S.undo[S.undo.length-1];if(u)runUndo(u);},
+  'start-new':()=>renderSetupPw(),
+  'setup-back':()=>renderSetup(),
+  'wz-next':()=>wzNext(false),
+  'wz-later':()=>wzNext(true),
+  'wz-prev':()=>wzGo(S.data.onboard.step-1),
+  'wz-skip':()=>wzFinish(),
+  'wz-finish':()=>wzFinish(),
+  'wz-addcls':()=>wzAddClass(),
+  'wz-delcls':t=>{S.data.classes=S.data.classes.filter(c=>c.id!==t.dataset.id);for(const [k,v] of Object.entries(S.data.timetable))if(v===t.dataset.id)delete S.data.timetable[k];touch();renderWizard();},
+  'wz-cls':t=>{S.wzCls=t.dataset.id;renderWizard();},
+  'wz-roster':()=>wzRoster(),
   'chk-new':()=>checkModal(),
   'chk-class':t=>{S.chkClass=t.dataset.id;S.chkId=null;renderMain();},
   'chk-open':t=>{S.chkId=t.dataset.id;renderMain();window.scrollTo(0,0);},
   'chk-back':()=>{S.chkId=null;renderMain();},
   'goto-check':t=>{S.page='checks';S.chkClass=t.dataset.cid;S.chkId=t.dataset.id;S.classId=null;renderShell();window.scrollTo(0,0);},
-  'chk-toggle':t=>{const x=S.data.checks.find(k=>k.id===S.chkId);if(!x)return;const id=t.dataset.sid;
-    x.done=x.done.includes(id)?x.done.filter(v=>v!==id):[...x.done,id];touch();renderMain();},
-  'chk-all':t=>{const x=S.data.checks.find(k=>k.id===S.chkId),c=getClass(S.chkClass);if(!x||!c)return;x.done=t.dataset.v==='1'?activeStudents(c).map(s=>s.id):[];touch();renderMain();},
+  'chk-toggle':t=>{const x=S.data.checks.find(k=>k.id===S.chkId);if(!x)return;const id=t.dataset.sid,before=x.done.slice(),c=getClass(x.classId),s=c&&c.students.find(v=>v.id===id);
+    x.done=x.done.includes(id)?x.done.filter(v=>v!==id):[...x.done,id];touch();renderMain();
+    pushUndo(`${s?s.name:''} ${x.done.includes(id)?'완료':'미완료'} 표시`,()=>{x.done=before;},{silent:true});},
+  'chk-all':t=>{const x=S.data.checks.find(k=>k.id===S.chkId),c=getClass(S.chkClass);if(!x||!c)return;const before=x.done.slice();pushUndo(t.dataset.v==='1'?'모두 완료':'모두 해제',()=>{x.done=before;});x.done=t.dataset.v==='1'?activeStudents(c).map(s=>s.id):[];touch();renderMain();},
   'chk-edit':()=>{const x=S.data.checks.find(k=>k.id===S.chkId);if(x)checkModal(x);},
   'chk-close':()=>{const x=S.data.checks.find(k=>k.id===S.chkId);if(!x)return;x.closed=!x.closed;if(x.closed)S.chkId=null;touch();renderMain();toast(x.closed?'마감했습니다.':'다시 열었습니다.');},
   'chk-del':async()=>{const x=S.data.checks.find(k=>k.id===S.chkId);if(!x)return;
