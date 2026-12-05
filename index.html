@@ -758,7 +758,7 @@ html[data-theme="blue"] .auth-brand{color:var(--primary)}
 const APP_ID = 'jeondam-note';
 const FORMAT = 1;
 const KDF_ITER = 600000;
-const MIN_PW = 6;
+const MIN_PW = 4;
 const MAX_NAME = 20;
 const AAD = new TextEncoder().encode('jeondam-note/v1');
 const DAYS = ['일','월','화','수','목','금','토'];
@@ -1208,7 +1208,7 @@ function whereHTML(){
 }
 function pwStrength(pw){
   const reasons=[]; let sc=0;
-  if(pw.length>=8) sc++; else reasons.push('8자 이상이면 더 안전해요');
+  if(pw.length>=8) sc++; else reasons.push('그대로 써도 되고, 길게 하면 더 안전해요');
   if(pw.length>=12) sc++;
   const kinds=[/[a-z]/,/[A-Z]/,/[0-9]/,/[^A-Za-z0-9가-힣]/,/[가-힣]/].filter(x=>x.test(pw)).length;
   if(kinds>=2) sc++; else reasons.push('숫자·글자·기호를 섞어 주세요');
